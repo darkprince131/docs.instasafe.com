@@ -88,9 +88,13 @@ its own authentication source. See [Multi-Tenancy](multi-tenancy.md).
 
 ## Protecting the sign-in page
 
-The sign-in page is protected against automated and brute-force attack: a CAPTCHA challenge
-on the login screen, a configurable lockout after repeated failures, and risk-based
-responses to unusual sign-in behaviour. See [Login Protection](login-protection.md).
+The sign-in page is protected against automated and brute-force attack: a CAPTCHA on the
+login screen, a configurable lockout after repeated failures, and risk-based responses to
+unusual sign-in behaviour.
+
+The CAPTCHA type is an administrator choice. It can be risk-scored and invisible, or a
+visible challenge offering an **image** task with an **audio** alternative for users who
+cannot complete it. See [Login Protection](login-protection.md).
 
 ## Supported browsers
 

@@ -65,7 +65,21 @@ Events can also raise an email to the administrator the moment they happen, thro
 profile whose action is **Email Admin** - failed sign-ins, failed second factors, failed
 device checks, a device not bound to the user, access from an unexpected location, a changed
 browser or platform, or use of a dormant account. Scheduled reports are delivered the same
-way on a daily, weekly or monthly cycle. See
+way on a daily, weekly or monthly cycle.
+
+**Resource utilisation is alerted on, not only reported.** The virtual machines that run the
+solution components are monitored for **CPU, memory, disk space and overall health** against
+a threshold for each. When a machine crosses its threshold, an email alert is raised to the
+administrators at that moment, separately from any scheduled report.
+
+**A new device raises an email too.** Administrators are emailed for every new device that is
+captured and registered, and where the user group requires approval the device is held as
+Pending-Approval until an administrator approves or rejects it - see
+[Device Binding](devicebinding.md) and
+[Device Binding for Browser Users, and New-Device Alerts](device-binding-clientless.md).
+
+The addresses used are the business, technical and renewal contacts registered under
+General Settings → Company Details. See
 [Email Alerts and Scheduled Reports](email-alerts.md).
 
 ## Integration with other systems

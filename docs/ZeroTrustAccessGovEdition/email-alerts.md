@@ -111,12 +111,46 @@ schedule.
 5. Enter the recipient **Email Addresses**, separated by commas.
 6. Click **Save**.
 
-## What is not in the product
+## Email alerts on resource utilisation
 
-There is no threshold alarm. Nothing sends an email because CPU, memory, bandwidth, session
-count or licence consumption crossed a configured limit. Utilisation reaches administrators
-as a report on a schedule, through a subscription, not as an event-driven alert.
+The platform runs as a set of virtual machines - controller, console, database and gateway.
+Those machines are monitored for **CPU, memory, disk space and overall health**, with a
+threshold set for each. When a machine crosses a threshold, so that the health of the
+deployment is at risk, an **email alert is raised to the administrators** at that moment.
 
-Audit reports can also be downloaded or scheduled from the Exports section — see
+This is an alert, not a report. It is distinct from the scheduled usage reports described
+above, which are delivered on a daily, weekly or monthly cycle whether or not anything is
+wrong. Thresholds are agreed and set when the deployment is commissioned, and can be
+adjusted afterwards.
+
+| | Resource alert | Scheduled report |
+|---|---|---|
+| **Fires on** | A machine crossing a CPU, memory, disk or health threshold | A time of your choosing |
+| **Answers** | Is the deployment in trouble now? | What did usage look like over the period? |
+
+## Email alerts when a new device is registered
+
+Administrators are emailed for **every new device that is captured and registered**. A
+device the platform has not seen before is recorded in the device register and the
+administrators are notified, so a device appearing against a user is never something that
+has to be discovered by looking.
+
+Where the user group requires approval, the device is held as **Pending-Approval** until an
+administrator approves or rejects it, so the notification and the decision are part of the
+same flow. See [Device Binding](devicebinding.md) and
+[Device Binding for Browser Users, and New-Device Alerts](device-binding-clientless.md).
+
+**Device Bind Failure** can additionally be put in a risk profile with the action
+**Email Admin**, which covers the case of a user presenting a device that is not bound to
+them.
+
+## Who receives the alerts
+
+The administrator addresses used for these notifications are the contacts registered under
+**General Settings → Company Details** - the business, technical and renewal contacts - each
+with its own name, email address and number. Keeping the technical contact current is what
+makes the alerts above reach the right person.
+
+Audit reports can also be downloaded or scheduled from the Exports section - see
 [Audit Logs](017-auditlog.md). For streaming events to a SIEM, see
 [Event Stream](018-eventstream.md).

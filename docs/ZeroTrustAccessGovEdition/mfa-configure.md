@@ -97,6 +97,37 @@ Just-in-Time Consent/Signing – Requires explicit user confirmation before exec
 
 Seamless Integration – Works across web, mobile, and API-based transactions without disrupting standard user workflows.
 
+## Approving a push request
+
+A push request is approved on the **mobile device the user enrolled** - Android or iOS -
+whichever device the sign-in itself came from. A user signing in on a desktop or laptop
+receives the request on their phone, approves it there, and the desktop session continues.
+The second factor deliberately sits on a different device from the one being signed in to,
+which is what makes it a second factor.
+
+| The user signs in on | The request arrives on | The user does |
+|---|---|---|
+| A desktop or laptop, in the browser or the agent | Their enrolled phone | Approves or denies, and the desktop session continues |
+| A phone or tablet | The same phone, in the Authenticator app | Approves or denies |
+
+### What the device reports, and when
+
+The device and location details associated with the InstaSafe Authenticator are captured
+**when the application is enrolled** - that is, when the user first registers the
+Authenticator against their account and the device is recorded. The device then appears in
+the device register with its operating system, alongside the user's other devices.
+
+**Approving a push request does not read location or phone details.** The approval is a
+yes-or-no action taken on the already-enrolled device; nothing further is read from the
+phone at that moment. What the platform knows about the device is what it recorded at
+enrolment.
+
+This is worth stating plainly because the two are easily conflated. Enrolment is where the
+device is identified. Approval is a decision on a device that has already been identified.
+
+See [InstaSafe Authenticator](026authenticator.md) and
+[Device Binding](devicebinding.md).
+
 ## Second factors available to directory-authenticated users
 
 A user whose password is held in Active Directory or OpenLDAP is challenged from the same set

@@ -1197,3 +1197,11 @@
   z-index: 6 !important;
   background-color: var(--is-paper) !important;
 }
+
+/* the group label was set to opacity 0.95 earlier in this sheet to mute
+   it. Anything below full opacity is translucent, so rows scrolling
+   under the pinned heading showed through it. Muting belongs to the
+   colour, not to the layer. */
+.md-nav--primary .md-nav__item--section > .md-nav__link,
+.md-nav--primary label.md-nav__link,
+.md-sidebar--primary label.md-nav__link { opacity: 1; }

@@ -46,22 +46,24 @@
         <img class="is-foot__logo" src="{{ 'assets/logo.svg' | url }}" alt="InstaSafe">
         <p class="is-foot__line">Documentation for the InstaSafe Zero Trust platform.</p>
       </div>
-      {% if config.extra.footer_links %}
-        <nav class="is-foot__links" aria-label="Elsewhere">
-          {% for item in config.extra.footer_links %}
-            <a href="{{ item.link }}"{% if item.link.startswith("http") %} target="_blank" rel="noopener"{% endif %}>{{ item.name }}</a>
-          {% endfor %}
-        </nav>
-      {% endif %}
+      <div class="is-foot__right">
+        {% if config.extra.footer_links %}
+          <nav class="is-foot__links" aria-label="Elsewhere">
+            {% for item in config.extra.footer_links %}
+              <a href="{{ item.link }}"{% if item.link.startswith("http") %} target="_blank" rel="noopener"{% endif %}>{{ item.name }}</a>
+            {% endfor %}
+          </nav>
+        {% endif %}
+        {% if config.extra.social %}
+          {% include "partials/social.html" %}
+        {% endif %}
+      </div>
     </div>
   </div>
 
   <div class="md-footer-meta md-typeset">
     <div class="md-footer-meta__inner md-grid">
       {% include "partials/copyright.html" %}
-      {% if config.extra.social %}
-        {% include "partials/social.html" %}
-      {% endif %}
     </div>
   </div>
 </footer>

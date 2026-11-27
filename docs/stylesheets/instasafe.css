@@ -702,3 +702,80 @@
 .md-social__link { width: 1.3rem; height: 1.3rem; color: var(--is-ink-3); }
 .md-social__link:hover { color: var(--is-accent); }
 .md-social__link svg { max-height: 0.72rem; }
+
+/* ================= corrections ================= */
+
+/* 1. one surface colour. Material's slate sheet sets these at a higher
+      specificity than the :root mapping, so they are restated here. */
+[data-md-color-scheme="slate"] {
+  --md-default-bg-color:          var(--is-paper);
+  --md-default-bg-color--light:   var(--is-paper-2);
+  --md-default-bg-color--lighter: var(--is-paper-3);
+  --md-default-fg-color:          var(--is-ink);
+  --md-default-fg-color--light:   var(--is-ink-2);
+  --md-default-fg-color--lighter: var(--is-ink-3);
+  --md-code-bg-color:             var(--is-paper-3);
+  --md-footer-bg-color:           var(--is-paper);
+  --md-footer-bg-color--dark:     var(--is-paper);
+}
+[data-md-color-scheme="slate"] body,
+[data-md-color-scheme="slate"] .md-main,
+[data-md-color-scheme="slate"] .md-container { background: var(--is-paper); }
+
+/* 2. a taller bar with the lockup given room */
+.md-header,
+.md-header__inner { height: 4rem; }
+.md-logo img,
+.md-logo svg { height: 1.7rem; }
+.md-header__button.md-logo { padding: 0; margin-right: 0.2rem; }
+
+@media screen and (min-width: 60em) {
+  .md-header .md-search { max-width: 27rem; }
+  .md-search__form { height: 2.05rem; }
+}
+.is-cta { height: 2.05rem; padding: 0 0.85rem; font-size: 0.73rem; }
+.is-docsbadge { height: 1.15rem; }
+
+/* 3. footer sits in the content column, not under the sidebars */
+.md-footer__inner,
+.is-foot__inner,
+.md-footer-meta__inner {
+  max-width: 51rem;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+@media screen and (min-width: 76.25em) {
+  /* line the footer up with the article, which sits right of the nav */
+  .md-footer__inner,
+  .is-foot__inner,
+  .md-footer-meta__inner { margin-left: 13.2rem; margin-right: auto; }
+}
+
+/* 4. previous and next to their own ends */
+.is-pager { width: 100%; align-items: flex-start; }
+.is-pager__side { display: flex; }
+.is-pager__side--prev { justify-content: flex-start; }
+.is-pager__side--next { justify-content: flex-end; text-align: right; }
+
+/* 5. footer lockup down to a mark-sized height */
+.is-foot .is-foot__logo,
+.is-foot__brand .is-foot__logo {
+  height: 0.82rem !important;
+  width: auto !important;
+  max-width: 7.5rem;
+  object-fit: contain;
+}
+
+/* 6. socials live beside the outbound links, as on the sites referenced */
+.is-foot__inner { align-items: center; }
+.is-foot__right {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  flex-wrap: wrap;
+}
+.is-foot__right .md-social { margin: 0; padding: 0; }
+.md-footer-meta__inner { justify-content: space-between; }

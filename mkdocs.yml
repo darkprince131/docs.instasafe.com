@@ -13,8 +13,8 @@ theme:
     - navigation.instant.progress
     - navigation.tabs
     - navigation.tabs.sticky
-    - navigation.sections
     - navigation.indexes
+    - navigation.prune
     - navigation.top
     - navigation.footer
     - toc.follow

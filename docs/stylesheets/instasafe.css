@@ -779,3 +779,179 @@
 }
 .is-foot__right .md-social { margin: 0; padding: 0; }
 .md-footer-meta__inner { justify-content: space-between; }
+
+/* ================= layout pass ================= */
+
+:root {
+  --is-rail: 14.5rem;   /* left column: logo cell above, nav below */
+  --is-toc:  11.5rem;   /* contents rail */
+  --is-logo-h: 1.7rem;  /* one logo height, header and footer */
+}
+
+/* --- the logo sits in its own cell, the width of the rail --- */
+
+@media screen and (min-width: 76.25em) {
+  .md-header__inner {
+    padding-left: 0;
+    max-width: none;
+    margin: 0;
+  }
+
+  /* logo + Docs tag form the top of the left column */
+  .md-header__button.md-logo {
+    width: var(--is-rail);
+    height: 4rem;
+    display: flex;
+    align-items: center;
+    padding-left: 1rem;
+    margin: 0;
+    box-sizing: border-box;
+  }
+
+  /* the rule under the logo cell continues as the rail's edge */
+  .md-header__title {
+    position: relative;
+    margin-left: -1.6rem;
+    padding-right: 1rem;
+    border-right: 1px solid var(--is-rule);
+    height: 4rem;
+    display: flex;
+    align-items: center;
+    flex: 0 0 auto;
+  }
+
+  /* search takes everything that is left */
+  .md-header .md-search {
+    flex: 1 1 auto;
+    max-width: none;
+    margin: 0 1.2rem;
+  }
+
+  /* the nav column keeps the same edge all the way down */
+  .md-sidebar--primary {
+    width: var(--is-rail);
+    padding-left: 0.55rem;
+    padding-right: 0.55rem;
+    border-right: 1px solid var(--is-rule);
+  }
+  .md-sidebar--secondary { width: var(--is-toc); }
+
+  .md-tabs__list { padding-left: calc(var(--is-rail) + 0.1rem); }
+}
+
+.md-logo img,
+.md-logo svg { height: var(--is-logo-h); }
+
+/* --- collapsible groups, since sections are no longer forced open --- */
+
+.md-nav__item--nested > .md-nav__link {
+  font-weight: 600;
+  color: var(--is-ink);
+}
+
+.md-nav__item .md-nav__item--nested > .md-nav__link { font-weight: 500; }
+
+.md-nav__link .md-nav__icon {
+  margin-left: auto;
+  width: 0.72rem;
+  height: 0.72rem;
+  color: var(--is-ink-4);
+  transition: transform 160ms ease;
+}
+
+.md-nav__toggle:checked + .md-nav__link .md-nav__icon,
+.md-nav__item--active > .md-nav__link .md-nav__icon { color: var(--is-ink-2); }
+
+/* nested list indent stays shallow so long trees do not drift right */
+.md-nav--primary .md-nav__item--nested > .md-nav > .md-nav__list {
+  margin-left: 0.5rem;
+  padding-left: 0.45rem;
+  border-left: 1px solid var(--is-rule-soft);
+}
+
+/* --- footer sits between the two rails --- */
+
+@media screen and (min-width: 76.25em) {
+  .md-footer__inner,
+  .is-foot__inner,
+  .md-footer-meta__inner {
+    max-width: none;
+    margin-left: var(--is-rail);
+    margin-right: var(--is-toc);
+    padding-left: 1.6rem;
+    padding-right: 1.6rem;
+  }
+}
+
+/* footer lockup matches the one in the bar */
+.is-foot .is-foot__logo,
+.is-foot__brand .is-foot__logo {
+  height: var(--is-logo-h) !important;
+  max-width: 9rem;
+}
+
+/* --- pager pills stop stretching to the title --- */
+
+.is-pager__link { align-items: flex-start; }
+.is-pager__side--next .is-pager__link { align-items: flex-end; }
+.is-pager__pill { align-self: inherit; flex: 0 0 auto; width: max-content; }
+.is-pager__title { max-width: 14rem; }
+.is-pager__side--next .is-pager__title { text-align: right; }
+
+/* ================= alignment corrections ================= */
+
+@media screen and (min-width: 76.25em) {
+  /* the grid insets the nav by its own gutter, so the logo cell has to
+     run to the nav's right edge, not to the rail width alone */
+  :root { --is-gutter: 2rem; }
+
+  .md-header__button.md-logo {
+    width: calc(var(--is-rail) + var(--is-gutter));
+    padding-left: var(--is-gutter);
+    border-right: 1px solid var(--is-rule);
+  }
+
+  /* the Docs tag follows the rule rather than carrying it */
+  .md-header__title {
+    margin-left: 0.7rem;
+    padding-right: 0;
+    border-right: 0;
+  }
+
+  .md-header .md-search { margin-left: 0.9rem; }
+
+  .md-tabs__list { padding-left: calc(var(--is-rail) + var(--is-gutter) + 0.6rem); }
+
+  /* footer: pad the wrappers instead of pushing the inners, so the right
+     edge lands on the contents rail rather than past it */
+  .md-footer__inner,
+  .is-foot__inner,
+  .md-footer-meta__inner {
+    margin-left: 0;
+    margin-right: 0;
+    max-width: none;
+    padding-left: calc(var(--is-rail) + var(--is-gutter) + 1.4rem);
+    padding-right: calc(var(--is-toc) + 1.4rem);
+  }
+  .is-foot__inner { margin-top: 0; }
+}
+
+/* both pills the same size, whatever the word inside */
+.is-pager__pill {
+  min-width: 5.6rem;
+  justify-content: center;
+}
+
+/* the footer rows take the article grid's own box, then inset by the rails */
+@media screen and (min-width: 76.25em) {
+  .md-footer__inner,
+  .is-foot__inner,
+  .md-footer-meta__inner {
+    box-sizing: border-box;
+    max-width: 72rem;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: calc(var(--is-rail) + 1.4rem);
+    padding-right: calc(var(--is-toc) + 1.4rem);
+  }
+}

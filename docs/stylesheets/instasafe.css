@@ -955,3 +955,77 @@
     padding-right: calc(var(--is-toc) + 1.4rem);
   }
 }
+
+/* ================= full-height rail =================
+   NetBird fixes a full-height column on the left and starts the bar,
+   the article and the footer after it. Same arrangement here, desktop
+   only so the mobile drawer is untouched. */
+
+@media screen and (min-width: 76.25em) {
+  :root { --is-rail-full: 16.5rem; }
+
+  /* the rail: fixed, full height, its own scroll */
+  .md-sidebar--primary {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: var(--is-rail-full);
+    height: 100vh;
+    margin: 0;
+    padding: 4rem 0 1rem;
+    background: var(--is-paper);
+    border-right: 1px solid var(--is-rule);
+    box-sizing: border-box;
+    z-index: 5;
+    transform: none;
+  }
+  .md-sidebar--primary .md-sidebar__scrollwrap {
+    height: 100%;
+    max-height: none;
+    margin: 0;
+    padding: 0 0.7rem 1rem;
+    overflow-y: auto;
+    box-sizing: border-box;
+  }
+
+  /* the logo cell caps the rail */
+  .md-header__button.md-logo {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: var(--is-rail-full);
+    height: 4rem;
+    padding-left: 1.4rem;
+    margin: 0;
+    background: var(--is-paper);
+    border-right: 1px solid var(--is-rule);
+    border-bottom: 1px solid var(--is-rule);
+    z-index: 7;
+  }
+
+  /* bar and tab row begin after the rail */
+  .md-header__inner { padding-left: calc(var(--is-rail-full) + 1.2rem); }
+  .md-header__title { margin-left: 0; border-right: 0; padding-right: 0; }
+  .md-tabs__list { padding-left: calc(var(--is-rail-full) + 1.2rem); }
+
+  /* article clears the fixed rail */
+  .md-main__inner {
+    max-width: none;
+    margin-left: 0;
+    padding-left: calc(var(--is-rail-full) + 1.6rem);
+    padding-right: 1.2rem;
+  }
+  .md-content { max-width: 46rem; }
+
+  /* footer rows line up with the article */
+  .md-footer__inner,
+  .is-foot__inner,
+  .md-footer-meta__inner {
+    max-width: none;
+    margin-left: 0;
+    margin-right: 0;
+    padding-left: calc(var(--is-rail-full) + 1.6rem);
+    padding-right: calc(var(--is-toc) + 1.6rem);
+  }
+}

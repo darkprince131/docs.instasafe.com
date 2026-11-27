@@ -518,8 +518,9 @@ extra:
     - name: Book a demo
       link: https://www.instasafe.com/book-a-demo
   social:
-    - icon: fontawesome/solid/paper-plane
-      link: https://instasafe.com
+    - icon: fontawesome/brands/youtube
+      link: https://www.youtube.com/@InstaSafeZT
+      name: InstaSafe on YouTube
     - icon: fontawesome/brands/x-twitter
       link: https://twitter.com/InstaSafe
     - icon: fontawesome/brands/facebook

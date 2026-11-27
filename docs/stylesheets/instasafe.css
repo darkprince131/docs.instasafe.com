@@ -1235,3 +1235,128 @@
    it and appear above the pinned heading. The heading already carries
    its own 30px of top padding, so the wrapper needs none. */
 .md-sidebar--primary .md-sidebar__scrollwrap { padding-top: 0 !important; }
+
+/* ================= phones and tablets ================= */
+
+@media screen and (max-width: 76.1875em) {
+  /* the drawer header stacked the mark and the site name on top of each
+     other, because the desktop heading padding also reached it */
+  .md-nav--primary .md-nav__title {
+    display: flex !important;
+    align-items: center;
+    gap: 0.5rem;
+    height: auto !important;
+    min-height: 3.2rem;
+    padding: 0.8rem 0.8rem !important;
+    margin: 0 !important;
+    line-height: 1.25;
+    white-space: normal;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--is-ink);
+    background: var(--is-paper-2) !important;
+    border-bottom: 1px solid var(--is-rule);
+    box-shadow: none;
+  }
+
+  .md-nav--primary .md-nav__title .md-nav__button.md-logo {
+    width: auto;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    flex: 0 0 auto;
+  }
+  .md-nav--primary .md-nav__title .md-nav__button.md-logo img,
+  .md-nav--primary .md-nav__title .is-brand__mark {
+    height: 1.5rem;
+    width: auto;
+    display: block;
+  }
+
+  /* going back a level has to be obvious */
+  .md-nav--primary .md-nav__title ~ .md-nav__list,
+  .md-nav--primary .md-nav__list { background: var(--is-paper); }
+
+  .md-nav--primary .md-nav__title label.md-nav__icon,
+  .md-nav--primary label.md-nav__title .md-nav__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    margin: 0 0.1rem 0 -0.15rem;
+    border: 1px solid var(--is-rule);
+    border-radius: 999px;
+    background: var(--is-paper);
+    color: var(--is-ink);
+    flex: 0 0 auto;
+  }
+  .md-nav--primary .md-nav__title label.md-nav__icon::after { width: 0.85rem; height: 0.85rem; }
+
+  /* rows get a finger-sized target */
+  .md-nav--primary .md-nav__link {
+    padding: 0.62rem 0.8rem;
+    font-size: 0.8rem;
+    min-height: 2.4rem;
+  }
+  .md-nav--primary .md-nav__item--nested > .md-nav__link { font-weight: 600; }
+  .md-nav--primary .md-nav__link .md-nav__icon { width: 0.9rem; height: 0.9rem; }
+
+  /* the heading padding meant for the desktop rail does not belong here */
+  .md-nav--primary .md-nav__item--section > .md-nav__link,
+  .md-nav--primary > .md-nav__list > .md-nav__item > .md-nav__link:not([href]) {
+    padding-top: 0.62rem;
+  }
+
+  /* the bar had no call to action at all on a phone */
+  .is-cta {
+    display: inline-flex;
+    height: 1.75rem;
+    padding: 0 0.62rem;
+    margin-left: 0.15rem;
+    font-size: 0.66rem;
+  }
+
+  .md-header,
+  .md-header__inner { height: 3rem; }
+  .md-header__inner { padding-left: 0.35rem; padding-right: 0.5rem; }
+  .md-header__title { margin-left: 0.2rem; font-size: 0.74rem; }
+}
+
+@media screen and (max-width: 29.9375em) {
+  /* the smallest phones: keep the action, drop its wordiness */
+  .is-cta { padding: 0 0.5rem; font-size: 0.62rem; }
+  .md-header__title { display: none; }
+}
+
+/* The drawer's back control is a span inside the title label, not a
+   label or a button, so the earlier rules never matched it and it stayed
+   invisible. Give it a target worth tapping. */
+@media screen and (max-width: 76.1875em) {
+  .md-nav--primary .md-nav__title > .md-nav__icon {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 1.8rem;
+    height: 1.8rem;
+    margin: 0 0.45rem 0 0;
+    padding: 0;
+    border: 1px solid var(--is-rule);
+    border-radius: 999px;
+    background: var(--is-paper);
+    color: var(--is-ink);
+    flex: 0 0 auto;
+  }
+  .md-nav--primary .md-nav__title > .md-nav__icon::after {
+    width: 0.9rem;
+    height: 0.9rem;
+    background-color: currentColor;
+  }
+  .md-nav--primary .md-nav__title > .md-nav__icon:active {
+    background: var(--is-paper-3);
+  }
+
+  /* the root title closes the drawer rather than going up a level, so it
+     should not wear the same back affordance */
+  .md-nav--primary > .md-nav__title[for="__drawer"] > .md-nav__icon { display: none !important; }
+}

@@ -1029,3 +1029,38 @@
     padding-right: calc(var(--is-toc) + 1.6rem);
   }
 }
+
+/* ================= rail: stacking and the inline heights =================
+   Two things defeated the previous attempt.
+
+   1. The rail sat at z-index 5 and the header at 4, so the logo - a child
+      of the header - could never paint above the rail. The rail drops
+      below the header instead.
+
+   2. Material's JS writes height and top as inline styles on the rail and
+      its scroll wrapper, which beat a plain stylesheet rule. Hence the
+      list stopping short of the bottom. These are the one place in this
+      sheet where !important is the correct tool. */
+
+@media screen and (min-width: 76.25em) {
+  .md-sidebar--primary {
+    z-index: 3;
+    top: 0 !important;
+    height: 100vh !important;
+    max-height: 100vh !important;
+  }
+
+  .md-sidebar--primary .md-sidebar__scrollwrap {
+    height: calc(100vh - 4.3rem) !important;
+    max-height: none !important;
+    overflow-y: auto;
+  }
+
+  /* the tab row must not paint across the rail */
+  .md-tabs { margin-left: var(--is-rail-full); }
+  .md-tabs__list { padding-left: 1.2rem; }
+
+  /* keep the logo cell above both */
+  .md-header { z-index: 6; }
+  .md-header__button.md-logo { z-index: 8; }
+}

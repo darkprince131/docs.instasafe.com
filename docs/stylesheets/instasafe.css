@@ -1360,3 +1360,220 @@
      should not wear the same back affordance */
   .md-nav--primary > .md-nav__title[for="__drawer"] > .md-nav__icon { display: none !important; }
 }
+
+/* ================= phones: brand bar and drawer brand row =================
+   Three faults, three causes.
+   1. Material hides .md-logo below 76.25em, so the bar carried no brand.
+   2. Nothing in the bar grew once the page title was hidden, so the call
+      to action sat mid-row with dead space to its right.
+   3. The drawer's logo anchor computed 236px wide for a 30px mark, so it
+      filled the row and pushed the site name out of an overflow:hidden box.
+*/
+@media screen and (max-width: 76.1875em) {
+  /* the burger keeps the first slot, the brand follows it */
+  .md-header__inner > * { order: 2; }
+  .md-header__inner > label.md-header__button[for="__drawer"] { order: 0; }
+  .md-header__inner > .md-header__button.md-logo { order: 1; }
+
+  .md-header__button.md-logo {
+    display: flex !important;
+    align-items: center;
+    gap: 0.3rem;
+    width: auto !important;
+    height: auto !important;
+    padding: 0;
+    margin: 0 0 0 0.1rem;
+    position: static !important;
+    border-right: 0 !important;
+    background: none !important;
+  }
+  .md-header__button.md-logo .is-brand__mark {
+    height: 1.35rem !important;
+    width: auto !important;
+    flex: 0 0 auto;
+  }
+  .md-header__button.md-logo .is-brand__name {
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+  .md-header__button.md-logo .is-docsbadge {
+    font-size: 0.56rem;
+    padding: 0.08rem 0.26rem;
+    white-space: nowrap;
+  }
+
+  /* the brand replaces the page title here, as on the reference sites */
+  .md-header__title { display: none !important; }
+
+  /* and the action takes the right edge whatever else is in the row */
+  .is-cta { margin-left: auto !important; }
+
+  /* drawer: a real brand row, mark then name */
+  .md-nav--primary > .md-nav__title {
+    overflow: visible;
+    font-size: 0.82rem;
+  }
+  .md-nav--primary > .md-nav__title > .md-nav__button.md-logo {
+    width: auto !important;
+    height: auto !important;
+    flex: 0 0 auto;
+    display: flex !important;
+    align-items: center;
+  }
+  .md-nav--primary > .md-nav__title > .md-nav__button.md-logo img {
+    height: 1.6rem !important;
+    width: auto !important;
+    max-width: none;
+  }
+}
+
+/* the narrowest phones cannot hold the badge as well */
+@media screen and (max-width: 23em) {
+  .md-header__button.md-logo .is-docsbadge { display: none; }
+}
+
+/* ================= phones: the drawer's own stacking =================
+   The pinned-heading layer earlier in this sheet is a desktop-rail device:
+   it forces .md-sidebar--primary .md-nav__title to z-index 6 so rows scroll
+   under it. On a phone the nested panes slide over the root pane at
+   Material's z-index 1, so that forced 6 parked the root brand band on top
+   of the pane the reader had just opened — which is why the back row was
+   never visible and the brand appeared in its place.
+*/
+@media screen and (max-width: 76.1875em) {
+  .md-sidebar--primary .md-nav--primary > .md-nav__title { z-index: auto !important; }
+  .md-sidebar--primary .md-nav--primary .md-nav { z-index: 7; }
+
+  /* the brand row: a square mark, then the name beside it */
+  .md-sidebar--primary .md-nav--primary > .md-nav__title > .md-nav__button.md-logo {
+    width: 1.9rem !important;
+    min-width: 1.9rem;
+    max-width: 1.9rem;
+    height: 1.9rem !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  .md-sidebar--primary .md-nav--primary > .md-nav__title > .md-nav__button.md-logo img {
+    width: 1.9rem !important;
+    height: 1.9rem !important;
+  }
+
+  /* the action was flush against the right edge of the screen */
+  .md-header__inner { padding-right: 0.6rem; }
+}
+
+/* The bar now carries burger, brand, search, theme and the action. At
+   411px those came to 411px of content inside a 375px box, so the action
+   was clipped. Material's 48px touch targets are the slack: 35px still
+   clears the 24px minimum for a control with spacing around it. */
+@media screen and (max-width: 76.1875em) {
+  .md-header__inner > .md-header__button.md-icon {
+    width: 2.2rem;
+    height: 2.2rem;
+    padding: 0.4rem;
+    margin: 0;
+  }
+  .md-header__option,
+  .md-header__option .md-header__button {
+    width: 2.2rem;
+    height: 2.2rem;
+    padding: 0.4rem;
+    margin: 0;
+  }
+  .md-header__button.md-logo .is-brand__name { font-size: 0.78rem; }
+  .md-header__button.md-logo { gap: 0.26rem; }
+  .is-cta { padding: 0 0.55rem; font-size: 0.63rem; }
+}
+
+/* Material sets the root font to 125%, so 1rem is 20px here, not 16px:
+   the compression above asked for 2.2rem and got 44px. These are the
+   measured sizes. At 375px the bar's children came to 442px; this brings
+   them to roughly 362px, with the 24px minimum target size respected. */
+@media screen and (max-width: 76.1875em) {
+  .md-header__inner { gap: 0.25rem; }
+  .md-header__inner > .md-header__button.md-icon,
+  .md-header__option,
+  .md-header__option .md-header__button {
+    width: 1.7rem;
+    height: 1.7rem;
+    padding: 0.3rem;
+  }
+  .md-header__button.md-logo { gap: 0.2rem; }
+  .md-header__button.md-logo .is-brand__mark { height: 1.2rem !important; }
+  .md-header__button.md-logo .is-brand__name { font-size: 0.68rem; }
+  .md-header__button.md-logo .is-docsbadge {
+    font-size: 0.5rem;
+    padding: 0.08rem 0.2rem;
+  }
+  .is-cta { padding: 0 0.45rem; font-size: 0.58rem; height: 1.6rem; }
+}
+
+/* The back control is absolutely positioned by Material, so it is not a
+   flex item and reserves no space: it was painted straight over the first
+   word of the section name. The title needs a lane for it. */
+@media screen and (max-width: 76.1875em) {
+  .md-nav--primary .md-nav__title:not([for="__drawer"]) {
+    padding-left: 2.6rem !important;
+    position: relative;
+  }
+  .md-nav--primary .md-nav__title:not([for="__drawer"]) > .md-nav__icon {
+    position: absolute;
+    left: 0.4rem;
+    top: 50%;
+    transform: translateY(-50%);
+    margin: 0;
+  }
+}
+
+/* The drawer titles were painted with --is-ink on --is-paper-2. Those two
+   tokens do not flip together in the dark scheme, so the brand name came
+   out as rgb(22,24,29) on rgb(21,24,28) - invisible. Material's own
+   scheme tokens follow the palette in both directions. */
+@media screen and (max-width: 76.1875em) {
+  .md-nav--primary .md-nav__title {
+    color: var(--md-default-fg-color) !important;
+    background-color: var(--md-default-bg-color) !important;
+    border-bottom: 1px solid var(--md-default-fg-color--lightest);
+  }
+  .md-nav--primary .md-nav__title > .md-nav__icon {
+    background: var(--md-default-bg-color) !important;
+    color: var(--md-default-fg-color) !important;
+    border-color: var(--md-default-fg-color--lighter) !important;
+  }
+}
+
+/* Material positions the drawer's logo absolutely, exactly as it does the
+   back control, so the root title needs the same lane: without it the mark
+   was painted over the first letter of the site name. */
+@media screen and (max-width: 76.1875em) {
+  .md-nav--primary > .md-nav__title[for="__drawer"] {
+    padding-left: 2.6rem !important;
+    position: relative;
+    min-height: 3rem;
+  }
+  .md-nav--primary > .md-nav__title[for="__drawer"] > .md-nav__button.md-logo {
+    position: absolute;
+    left: 0.4rem;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+}
+
+/* The product the reader is inside carries md-nav__item--section, which the
+   desktop rail renders as an uppercase group label. In the drawer that made
+   one of the five products look like a heading rather than a row you tap. */
+@media screen and (max-width: 76.1875em) {
+  .md-nav--primary > .md-nav__list > .md-nav__item--section > .md-nav__link,
+  .md-nav--primary > .md-nav__list > .md-nav__item--section > label.md-nav__link {
+    text-transform: none;
+    letter-spacing: normal;
+    font-size: 0.8rem;
+    font-weight: 600;
+    opacity: 1;
+  }
+  .md-nav--primary > .md-nav__list > .md-nav__item--active > .md-nav__link {
+    color: var(--is-accent-ink);
+  }
+}

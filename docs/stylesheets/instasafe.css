@@ -1222,3 +1222,10 @@
   margin-top: 0;
   padding-top: 1rem;
 }
+
+/* the pager had 1.5rem above and 0.2rem below, so the titles sat almost
+   on the divider. Even on both sides. */
+.md-footer__inner {
+  padding-top: 1.5rem;
+  padding-bottom: 1.5rem;
+}

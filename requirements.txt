@@ -4,3 +4,4 @@ mkdocs-material
 mkdocs-cinder
 mkdocs-kroki-plugin
 mkdocs-git-revision-date-localized-plugin
+pymdown-extensions

@@ -1,29 +1,42 @@
 ---
 site_name: InstaSafe Documentation Hub
 theme:
+  name: material
+  custom_dir: overrides
+  font:
+    text: Geist
+    code: Geist Mono
   features:
     - navigation.instant
     - navigation.instant.progress
     - navigation.tabs
     - navigation.tabs.sticky
-    - navigate.top
+    - navigation.sections
+    - navigation.indexes
+    - navigation.top
+    - navigation.footer
+    - toc.follow
+    - content.code.copy
+    - content.code.annotate
+    - content.tabs.link
     - search.suggest
     - search.highlight
-  name: material
-  custom_dir: overrides
+    - search.share
   palette:
-    - scheme: default
-      toggle: 
-        icon: material/toggle-switch-off-outline
-        name: switch to dark mode
-      primary: teal
-      accent: purple
-    - scheme: slate
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
       toggle:
-        icon: material/toggle-switch
-        name: switch to light mode
-      primary: teal
-      accent: lime
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
 site_url: https://docs.instasafe.com
 plugins:
   - git-revision-date-localized:
@@ -457,6 +470,31 @@ nav:
       - Technical Writer Program: i365customprivateedition/008-TechnicalWriterProgram.md
       - Feedback: i365customprivateedition/010-Feedback.md
 copyright: Copyright &copy; 2012 - 2025 InstaSafe Inc
+#
+markdown_extensions:
+  - abbr
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+      toc_depth: 3
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+      pygments_lang_class: true
+  - pymdownx.inlinehilite
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+#
+extra_css:
+  - stylesheets/instasafe.css
 #
 extra_javascript:
   - js/hotjar.js 

@@ -1205,3 +1205,20 @@
 .md-nav--primary .md-nav__item--section > .md-nav__link,
 .md-nav--primary label.md-nav__link,
 .md-sidebar--primary label.md-nav__link { opacity: 1; }
+
+/* The space above the heading was margin, and margin is transparent - the
+   label's fill stops at its border box, so rows scrolled through the gap.
+   The same space as padding sits inside the box and is therefore painted. */
+.md-nav--primary .md-nav__item--section > .md-nav__link,
+.md-nav--primary > .md-nav__list > .md-nav__item > .md-nav__link:not([href]),
+.md-sidebar--primary label.md-nav__link,
+.md-sidebar--primary .md-nav__title {
+  margin-top: 0;
+  padding-top: 1.5rem;
+}
+
+.md-nav--primary .md-nav__item--section:first-child > .md-nav__link,
+.md-nav--primary > .md-nav__list > .md-nav__item:first-child > .md-nav__link:not([href]) {
+  margin-top: 0;
+  padding-top: 1rem;
+}

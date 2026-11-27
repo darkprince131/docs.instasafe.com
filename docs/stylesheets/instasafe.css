@@ -1153,3 +1153,20 @@
   padding-right: 0.6rem;
 }
 .md-nav--secondary .md-nav__title[for="__toc"] { padding-left: 0.85rem; }
+
+/* the first heading in the rail was pinned flat against the bar by an
+   earlier first-child reset, so it had no air above it */
+.md-nav--primary .md-nav__item--section:first-child > .md-nav__link,
+.md-nav--primary > .md-nav__list > .md-nav__item:first-child > .md-nav__link:not([href]) {
+  margin-top: 1rem;
+}
+
+.md-sidebar--primary .md-sidebar__scrollwrap { padding-top: 0.35rem; }
+
+/* and give every heading a little more room above than below, so each
+   group reads as its own block rather than as a run of rows */
+.md-nav--primary .md-nav__item--section > .md-nav__link,
+.md-nav--primary > .md-nav__list > .md-nav__item > .md-nav__link:not([href]) {
+  margin-top: 1.5rem;
+  margin-bottom: 0.4rem;
+}

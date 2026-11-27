@@ -500,6 +500,14 @@ extra_javascript:
   - js/hotjar.js 
 #
 extra:
+  nav_links:
+    - name: Website
+      link: https://www.instasafe.com
+    - name: Contact
+      link: https://www.instasafe.com/contact-us
+  nav_cta:
+    name: Book a demo
+    link: https://www.instasafe.com/book-a-demo
   social:
     - icon: fontawesome/solid/paper-plane
       link: https://instasafe.com

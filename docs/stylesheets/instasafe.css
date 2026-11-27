@@ -1229,3 +1229,9 @@
   padding-top: 1.5rem;
   padding-bottom: 1.5rem;
 }
+
+/* The wrapper's own padding-top was the remaining leak. Padding on a
+   scrolling element sits inside the scrollport, so rows travel through
+   it and appear above the pinned heading. The heading already carries
+   its own 30px of top padding, so the wrapper needs none. */
+.md-sidebar--primary .md-sidebar__scrollwrap { padding-top: 0 !important; }

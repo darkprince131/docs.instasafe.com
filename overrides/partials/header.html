@@ -12,7 +12,9 @@
 <header class="{{ class }}" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="{{ lang.t('header') }}">
     <a href="{{ config.extra.homepage | d(nav.homepage.url, true) | url }}" title="{{ config.site_name | e }}" class="md-header__button md-logo" aria-label="{{ config.site_name }}" data-md-component="logo">
-      {% include "partials/logo.html" %}
+      <img class="is-brand__mark" src="{{ 'assets/mark.svg' | url }}" alt="">
+      <span class="is-brand__name">InstaSafe</span>
+      <span class="is-docsbadge">Docs</span>
     </a>
     <label class="md-header__button md-icon" for="__drawer">
       {% set icon = config.theme.icon.menu or "material/menu" %}
@@ -22,7 +24,7 @@
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
           <span class="md-ellipsis">
-            <span class="is-docsbadge">Docs</span>
+            {{ config.site_name }}
           </span>
         </div>
         <div class="md-header__topic" data-md-component="header-topic">

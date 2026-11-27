@@ -1064,3 +1064,83 @@
   .md-header { z-index: 6; }
   .md-header__button.md-logo { z-index: 8; }
 }
+
+/* ================= brand block, narrower rail, scrollable tabs ================= */
+
+/* mark + wordmark + tag, the arrangement the reference uses */
+.md-logo { gap: 0.42rem; }
+.is-brand__mark { height: 1.45rem; width: auto; display: block; }
+.is-brand__name {
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: -0.022em;
+  color: var(--is-ink);
+  line-height: 1;
+}
+.is-docsbadge {
+  background: var(--is-accent-wash);
+  border-color: color-mix(in srgb, var(--is-accent) 30%, transparent);
+  color: var(--is-accent-ink);
+}
+[data-md-color-scheme="slate"] .is-docsbadge { color: var(--is-accent); }
+
+/* the lockup swap no longer applies to the header mark */
+[data-md-color-scheme="slate"] .md-logo img { content: normal; }
+
+@media screen and (min-width: 76.25em) {
+  :root { --is-rail-full: 15rem; --is-rail: 13rem; }
+
+  /* the page title is redundant once the brand block is in the rail */
+  .md-header__title { display: none; }
+
+  /* breathing room at the right end of the bar */
+  .md-header__inner { padding-right: 1.6rem; }
+
+  /* tab row: starts just inside the rail edge and scrolls if it must */
+  .md-tabs__list {
+    padding-left: 1.4rem;
+    padding-right: 2rem;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    mask-image: linear-gradient(to right, #000 calc(100% - 2.2rem), transparent 100%);
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 2.2rem), transparent 100%);
+  }
+  .md-tabs__list::-webkit-scrollbar { display: none; }
+  .md-tabs__item { flex: 0 0 auto; }
+
+  /* the fade only earns its place when something is actually hidden */
+  .md-tabs { position: relative; }
+}
+
+/* the tab row itself is the scroller; the list only needs to be allowed
+   to exceed it. Without this the list matches its container's width and
+   the final item is clipped rather than reachable. */
+@media screen and (min-width: 76.25em) {
+  .md-tabs {
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .md-tabs::-webkit-scrollbar { display: none; }
+  .md-tabs__list {
+    width: max-content;
+    min-width: 100%;
+    overflow: visible;
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+  .md-tabs__item { margin-right: 0.85rem; }
+  .md-tabs__link { font-size: 0.7rem; }
+}
+
+/* the tab row is offset by the rail, so its width has to lose the same
+   amount or the page gains a horizontal scrollbar */
+@media screen and (min-width: 76.25em) {
+  .md-tabs {
+    box-sizing: border-box;
+    width: calc(100% - var(--is-rail-full));
+    max-width: calc(100% - var(--is-rail-full));
+  }
+}

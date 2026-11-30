@@ -1601,3 +1601,64 @@
     box-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.45);
   }
 }
+
+/* ================= the rest of the Material aliases in dark =================
+   A custom property is inherited as its COMPUTED value: the var() in
+   `--md-accent-fg-color--transparent: var(--is-accent-wash)` is substituted
+   on :root, where the wash is still light. The slate block redefines
+   --is-accent-wash on <body>, but the alias has already resolved, so the
+   light value simply inherits down. On <body> the wash reads #241309 while
+   the alias still reads #fff3ec.
+
+   Nine aliases were restated for slate higher up; these are the rest. The
+   hover fill in particular was an opaque cream slab under light text, which
+   measured 1.11:1 on a result title and 1.85:1 on its body copy.
+*/
+[data-md-color-scheme="slate"] {
+  --md-accent-fg-color:           var(--is-accent);
+  --md-code-fg-color:             var(--is-ink);
+  --md-default-fg-color--lightest: var(--is-rule);
+  --md-footer-fg-color:           var(--is-ink-2);
+  --md-primary-fg-color:          var(--is-paper);
+  --md-primary-fg-color--dark:    var(--is-paper-2);
+  --md-primary-bg-color:          var(--is-ink);
+  --md-primary-bg-color--light:   var(--is-ink-2);
+  --md-typeset-color:             var(--is-ink);
+  --md-typeset-a-color:           var(--is-accent-ink);
+}
+
+/* Material uses this one token for every hover and focus fill, so it has to
+   be a tint rather than a colour: mixed with transparent it darkens paper
+   and lightens ink, and the text keeps the contrast it already had. */
+:root { --md-accent-fg-color--transparent: color-mix(in srgb, var(--is-accent) 12%, transparent); }
+[data-md-color-scheme="slate"] { --md-accent-fg-color--transparent: color-mix(in srgb, var(--is-accent) 20%, transparent); }
+
+/* ================= the completion must sit under the typed text =========
+   search.suggest paints the completion in .md-search__suggest, directly
+   behind .md-search__input, so the two only line up while they set type
+   identically. The input was given 0.74rem here and the suggest layer kept
+   Material's 16px, so every glyph after the first drifted and the typed
+   text was printed over a wider ghost of itself.
+   Both now take their size, line height and box from the same declaration.
+*/
+.md-search__input,
+.md-search__suggest {
+  font-size: 0.74rem;
+  line-height: 1.6;
+  letter-spacing: normal;
+  font-weight: 400;
+}
+.md-search__suggest { padding-top: 1px; }
+
+@media screen and (min-width: 76.25em) {
+  .md-search__input,
+  .md-search__suggest { font-size: 0.78rem; }
+}
+
+/* The matched words in a result are painted in the accent. On white that
+   is 3.58:1, and bold 15.6px is not large text, so it misses AA; over the
+   hover tint it falls to 3.09:1. The darker accent clears it in both
+   places, and in the dark scheme --is-accent-ink is the lighter orange,
+   which is already well clear. */
+.md-search-result__link mark,
+.md-search-result__article mark { color: var(--is-accent-ink); }

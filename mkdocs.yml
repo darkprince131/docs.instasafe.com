@@ -22,7 +22,6 @@ theme:
     - content.tabs.link
     - search.suggest
     - search.highlight
-    - search.share
   palette:
     - media: "(prefers-color-scheme: light)"
       scheme: default

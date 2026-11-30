@@ -1577,3 +1577,27 @@
     color: var(--is-accent-ink);
   }
 }
+
+/* ================= search dropdown above the tab row =================
+   .md-tabs carries z-index 3 from Material, while the search overlay and
+   its results panel carry z-index 1, and .md-search__inner is given a
+   z-index only below 60em. All of them live inside .md-header, so on a
+   desktop width the product tabs painted straight over the dropdown: the
+   results appeared to stop at the tab row, and the tab row stayed bright
+   while the rest of the page dimmed behind the scrim.
+   Raising the search above the tabs puts the panel over the page and lets
+   the scrim dim the whole bar, which is what the reference sites do.
+*/
+@media screen and (min-width: 60em) {
+  .md-search__overlay { z-index: 9; }
+  .md-search__inner {
+    position: relative;
+    z-index: 10;
+  }
+  /* paper on paper needs an edge of its own */
+  .md-search__scrollwrap {
+    border: 1px solid var(--md-default-fg-color--lightest);
+    border-radius: var(--is-radius);
+    box-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.45);
+  }
+}

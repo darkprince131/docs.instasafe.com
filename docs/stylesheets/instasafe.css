@@ -421,7 +421,7 @@
 }
 .md-footer-meta__inner { padding: 0.9rem 0.8rem; }
 .md-copyright,
-.md-copyright__highlight { font-size: 0.64rem; color: var(--is-ink-3); }
+.md-copyright__highlight { font-size: 0.64rem; color: var(--is-ink-2); }
 .md-social__link { color: var(--is-ink-3); }
 .md-social__link:hover { color: var(--is-accent); }
 
@@ -1662,3 +1662,112 @@
    which is already well clear. */
 .md-search-result__link mark,
 .md-search-result__article mark { color: var(--is-accent-ink); }
+
+/* ================= the light scheme's Material aliases =================
+   Same trap as the slate block, on the other side. Material's palette sheet
+   sets these under [data-md-color-scheme="default"], which outranks :root,
+   so in light mode almost none of the tokens above were reaching Material.
+   It showed worst on body links: Material colours them with
+   --md-typeset-a-color, which fell back to --md-primary-fg-color - the white
+   paper - so an unvisited link was white on white, 1.00:1, and only appeared
+   on hover when the accent took over.
+*/
+[data-md-color-scheme="default"] {
+  --md-default-bg-color:           var(--is-paper);
+  --md-default-bg-color--light:    var(--is-paper-2);
+  --md-default-bg-color--lighter:  var(--is-paper-3);
+  --md-default-fg-color:           var(--is-ink);
+  --md-default-fg-color--light:    var(--is-ink-2);
+  --md-default-fg-color--lighter:  var(--is-ink-3);
+  --md-default-fg-color--lightest: var(--is-rule);
+  --md-primary-fg-color:           var(--is-paper);
+  --md-primary-fg-color--dark:     var(--is-paper-2);
+  --md-primary-bg-color:           var(--is-ink);
+  --md-primary-bg-color--light:    var(--is-ink-2);
+  --md-accent-fg-color:            var(--is-accent);
+  --md-code-fg-color:              var(--is-ink);
+  --md-code-bg-color:              var(--is-paper-3);
+  --md-footer-fg-color:            var(--is-ink-2);
+  --md-footer-bg-color:            var(--is-paper);
+  --md-footer-bg-color--dark:      var(--is-paper);
+  --md-typeset-color:              var(--is-ink);
+  --md-typeset-a-color:            var(--is-accent-ink);
+}
+
+/* ================= a denser rail =================
+   Rows were 48px on a 16px/23.2px ramp, so a product with eighty pages made
+   the reader scroll a long way. The row keeps a 24px-plus target and the
+   type stays above 13px; only the air around it is taken back.
+*/
+@media screen and (min-width: 76.25em) {
+  .md-sidebar--primary .md-nav__link {
+    padding-top: 0.22rem;
+    padding-bottom: 0.22rem;
+    font-size: 0.72rem;
+    line-height: 1.4;
+  }
+  /* the group headings keep their separation, but less of it */
+  .md-sidebar--primary .md-nav__item--section > .md-nav__link,
+  .md-sidebar--primary .md-nav__item--nested > label.md-nav__link,
+  .md-sidebar--primary > .md-nav__list > .md-nav__item > .md-nav__link:not([href]) {
+    padding-top: 0.85rem;
+    padding-bottom: 0.3rem;
+  }
+  .md-sidebar--primary .md-nav__list { padding-top: 0.2rem; }
+  .md-sidebar--primary .md-nav__item { line-height: 1.4; }
+  /* nested levels indent less, so long titles wrap less often */
+  .md-sidebar--primary .md-nav__list .md-nav__list { padding-left: 0.55rem; }
+}
+
+/* ================= the product bar says it scrolls =================
+   .md-tabs is the scroller and I had hidden its scrollbar, so at 1280px the
+   bar overflowed by 128px with nothing to show for it: the last product was
+   simply cut off, and only shift-and-wheel reached it.
+   Two signals now. A slim scrollbar, and shadows that appear at an edge only
+   while content is hidden past it - the cover layers scroll with the content
+   (background-attachment: local) while the shadow layers stay put, so each
+   shadow fades out as that end is reached.
+*/
+.md-tabs {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--is-ink) 28%, transparent) transparent;
+  background-image:
+    linear-gradient(to right, var(--is-paper) 40%, transparent),
+    linear-gradient(to left, var(--is-paper) 40%, transparent),
+    linear-gradient(to right, color-mix(in srgb, var(--is-ink) 34%, transparent), transparent),
+    linear-gradient(to left, color-mix(in srgb, var(--is-ink) 34%, transparent), transparent);
+  background-position: 0 0, 100% 0, 0 0, 100% 0;
+  background-repeat: no-repeat;
+  background-size: 2.4rem 100%, 2.4rem 100%, 0.95rem 100%, 0.95rem 100%;
+  background-attachment: local, local, scroll, scroll;
+  background-color: var(--is-paper);
+}
+.md-tabs::-webkit-scrollbar { display: block; height: 5px; }
+.md-tabs::-webkit-scrollbar-track {
+  background: color-mix(in srgb, var(--is-ink) 7%, transparent);
+  border-radius: 999px;
+}
+.md-tabs::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--is-ink) 25%, transparent);
+  border-radius: 999px;
+}
+.md-tabs:hover::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--is-ink) 45%, transparent);
+}
+
+/* room for the scrollbar, and a little less width per product so fewer
+   screens need to scroll at all */
+@media screen and (min-width: 76.25em) {
+  .md-tabs__item { margin-right: 0.62rem; }
+  .md-tabs__list { padding-left: 0.8rem; }
+}
+
+/* Material's two muted footer inks are chosen for its dark footer; ours is
+   paper in light mode now, so they are restated. The copyright line itself
+   was being set by a rule of mine to --is-ink-3, which measured 3.92:1 on
+   paper, so that one takes --is-ink-2 as well. */
+[data-md-color-scheme="default"],
+[data-md-color-scheme="slate"] {
+  --md-footer-fg-color--light: var(--is-ink-2);
+  --md-footer-fg-color--lighter: var(--is-ink-2);
+}
